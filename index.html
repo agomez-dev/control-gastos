@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Egresos - Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> 
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/js-sha256@0.9.0/build/sha256.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="bg-gray-100 p-4 min-h-screen flex items-center justify-center">
+
+    <div id="login-container" class="w-full max-w-sm">
+        <div class="bg-white p-8 rounded-lg shadow-xl">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Acceso al Gestor de Egresos</h2>
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="username" class="block text-sm font-medium text-gray-700">Usuario</label>
+                    <input type="text" id="username" name="username" required 
+                           class="mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="mb-6">
+                    <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+                    <input type="password" id="password" name="password" required 
+                           class="mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <button type="submit" id="login-button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-150 shadow-md">
+                    Iniciar Sesión
+                </button>
+            </form>
+            <p id="login-error" class="text-red-500 text-sm mt-3 text-center hidden"></p>
+        </div>
+    </div>
+
+    <div 
+        id="gestor-modal-container" 
+        class="fixed inset-0 bg-gray-900 bg-opacity-95 hidden items-center justify-center z-50"> 
+        
+        <div id="gestor-modal-content" class="bg-gray-100 p-4 rounded-xl shadow-2xl transform transition-all duration-300 scale-95 opacity-0 relative">
+            
+            <button onclick="logout()" class="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-white text-xs font-bold py-1 px-2 rounded z-10 shadow-lg">
+                ❌ Cerrar Sesión
+            </button>
+
+            <div id="gestor-content">
+                </div>
+            <div 
+                id="crud-modal-container" 
+                class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-[60]"> 
+                <div id="crud-modal-content" class="bg-white p-6 rounded-xl shadow-2xl w-full max-w-md transform transition-all duration-300 scale-95 opacity-0">
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

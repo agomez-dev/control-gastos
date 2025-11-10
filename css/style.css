@@ -1,0 +1,20 @@
+ /* Estilos base del modal del Gestor de Gastos (se mostrará después del login) */
+        #gestor-modal-container {
+            transition: opacity 0.3s ease-in-out;
+        }
+        #gestor-modal-content {
+            width: 95%; /* Responsive */
+            max-width: 1024px; /* Límite para desktop */
+            height: 95vh;
+            overflow-y: auto;
+        }
+        /* Estilos específicos del Gestor (como en versiones anteriores) */
+        .neon-red {
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.5);
+            border-color: #ef4444 !important;
+            animation: pulse-neon 1.5s infinite alternate;
+        }
+        @keyframes pulse-neon {
+            from { box-shadow: 0 0 5px rgba(239, 68, 68, 0.5), 0 0 10px rgba(239, 68, 68, 0.3); }
+            to { box-shadow: 0 0 15px rgba(239, 68, 68, 1), 0 0 25px rgba(239, 68, 68, 0.7); }
+        }
